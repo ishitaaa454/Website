@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Students - Nacsanjeevan{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="mb-4">Student Registration</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Student Registrations Over Time (Last 30 Days)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="studentsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Student Registrations List</h5>
+                <div>
+                    <button class="btn btn-sm btn-primary" id="prev-page" disabled>Previous</button>
+                    <span class="mx-2" id="page-info">Page 1</span>
+                    <button class="btn btn-sm btn-primary" id="next-page">Next</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>School</th>
+                                <th>Class</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table">
+                            <tr><td colspan="8" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/students.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}VC/VT Overview - Nacsanjeevan{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="mb-4">VC/VT Overview</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">VC vs VT Enrollment Comparison</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="vcVtEnrollmentChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Capacity Utilization</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="capacityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">VC Centers</h5>
+                <div class="row">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Total Capacity:</strong></p>
+                        <h3 id="vc-capacity">-</h3>
+                    </div>
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Current Enrollment:</strong></p>
+                        <h3 id="vc-enrollment">-</h3>
+                    </div>
+                </div>
+                <div class="progress mt-3">
+                    <div class="progress-bar" role="progressbar" id="vc-progress" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">VT Centers</h5>
+                <div class="row">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Total Capacity:</strong></p>
+                        <h3 id="vt-capacity">-</h3>
+                    </div>
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Current Enrollment:</strong></p>
+                        <h3 id="vt-enrollment">-</h3>
+                    </div>
+                </div>
+                <div class="progress mt-3">
+                    <div class="progress-bar" role="progressbar" id="vt-progress" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/vc_vt_overview.js') }}"></script>
+{% endblock %}
